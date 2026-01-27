@@ -31,6 +31,7 @@ class _ExercisePlayerScaffoldState extends ConsumerState<ExercisePlayerScaffold>
   int _totalDurationSeconds = 0;
   late TtsService _ttsService;
   bool _ttsEnabled = true;
+  String? _currentBreathingPhase; // Para rastrear la fase actual de respiración
 
   @override
   void initState() {
@@ -59,45 +60,75 @@ class _ExercisePlayerScaffoldState extends ConsumerState<ExercisePlayerScaffold>
     super.dispose();
   }
 
-  String _buildExerciseText(Exercise exercise, AppLocalizations localizations) {
-    final buffer = StringBuffer();
+  // Obtener la fase actual de respiración
+  String? _getCurrentBreathingPhase(Exercise exercise) {
+    if (exercise.type != ExerciseType.breathing) return null;
     
-    buffer.writeln(exercise.title);
+    final breathingIn = exercise.breathingInSeconds ?? 4;
+    final breathingOut = exercise.breathingOutSeconds ?? 4;
+    final hold = exercise.holdSeconds ?? 0;
+    final holdAfterExhale = exercise.config?['hold_after_exhale'] as int? ?? 0;
     
-    if (exercise.description != null) {
-      buffer.writeln(exercise.description);
+    final totalCycle = breathingIn + hold + breathingOut + holdAfterExhale;
+    final elapsed = exercise.durationSeconds - _remainingSeconds;
+    final cyclePosition = elapsed % totalCycle;
+    
+    if (cyclePosition < breathingIn) {
+      return 'inhale';
+    } else if (cyclePosition < breathingIn + hold) {
+      return 'hold';
+    } else if (cyclePosition < breathingIn + hold + breathingOut) {
+      return 'exhale';
+    } else {
+      return 'hold_after_exhale';
     }
-    
-    if (exercise.instructions != null && exercise.instructions!.isNotEmpty) {
-      for (var instruction in exercise.instructions!) {
-        buffer.writeln(instruction);
-      }
-    }
-    
-    // Para ejercicios de respiración, agregar indicaciones específicas
-    if (exercise.type == ExerciseType.breathing) {
-      final breathingIn = exercise.breathingInSeconds ?? 4;
-      final breathingOut = exercise.breathingOutSeconds ?? 4;
-      final hold = exercise.holdSeconds ?? 0;
-      
-      if (hold > 0) {
-        buffer.writeln('Inhala durante $breathingIn segundos, mantén durante $hold segundos, exhala durante $breathingOut segundos');
-      } else {
-        buffer.writeln('Inhala durante $breathingIn segundos, exhala durante $breathingOut segundos');
-      }
-    }
-    
-    return buffer.toString();
   }
 
-  Future<void> _speakExercise() async {
+  // Obtener el texto a leer según la fase de respiración
+  String _getBreathingActionText(String phase, AppLocalizations localizations) {
+    final locale = Localizations.localeOf(context);
+    final isSpanish = locale.languageCode == 'es';
+    
+    switch (phase) {
+      case 'inhale':
+        return isSpanish ? 'Inhala' : 'Breathe in';
+      case 'exhale':
+        return isSpanish ? 'Exhala' : 'Breathe out';
+      case 'hold':
+      case 'hold_after_exhale':
+        return isSpanish ? 'Mantén' : 'Hold';
+      default:
+        return '';
+    }
+  }
+
+  // Leer solo el título del ejercicio al inicio
+  Future<void> _speakExerciseTitle() async {
     if (!_ttsEnabled) return;
     
-    final localizations = AppLocalizations.of(context)!;
     final exercise = widget.routine.exercises[_currentExerciseIndex];
-    final text = _buildExerciseText(exercise, localizations);
+    await _ttsService.speak(exercise.title);
+  }
+
+  // Leer solo la acción actual de respiración
+  Future<void> _speakBreathingAction() async {
+    if (!_ttsEnabled) return;
     
-    await _ttsService.speak(text);
+    final exercise = widget.routine.exercises[_currentExerciseIndex];
+    if (exercise.type != ExerciseType.breathing) return;
+    
+    final phase = _getCurrentBreathingPhase(exercise);
+    if (phase == null || phase == _currentBreathingPhase) return;
+    
+    // Actualizar la fase actual (no necesita setState porque no afecta la UI)
+    _currentBreathingPhase = phase;
+    
+    final localizations = AppLocalizations.of(context)!;
+    final actionText = _getBreathingActionText(phase, localizations);
+    
+    if (actionText.isNotEmpty) {
+      await _ttsService.speak(actionText);
+    }
   }
 
   void _startExercise() {
@@ -105,10 +136,11 @@ class _ExercisePlayerScaffoldState extends ConsumerState<ExercisePlayerScaffold>
     setState(() {
       _remainingSeconds = exercise.durationSeconds;
       _isPaused = false;
+      _currentBreathingPhase = null; // Resetear la fase al cambiar de ejercicio
     });
     _startTimer();
-    // Leer las instrucciones cuando inicia el ejercicio
-    _speakExercise();
+    // Solo leer el título al inicio, no toda la pantalla
+    _speakExerciseTitle();
   }
 
   void _startTimer() {
@@ -123,6 +155,13 @@ class _ExercisePlayerScaffoldState extends ConsumerState<ExercisePlayerScaffold>
             _nextExercise();
           }
         });
+        
+        // Para ejercicios de respiración, leer la acción cuando cambia la fase
+        // Esto se hace fuera de setState porque es async y actualiza su propio estado
+        final exercise = widget.routine.exercises[_currentExerciseIndex];
+        if (exercise.type == ExerciseType.breathing) {
+          _speakBreathingAction();
+        }
       }
     });
   }
@@ -166,7 +205,8 @@ class _ExercisePlayerScaffoldState extends ConsumerState<ExercisePlayerScaffold>
     if (!_ttsEnabled) {
       _ttsService.stop();
     } else {
-      _speakExercise();
+      // Solo leer el título cuando se reactiva el TTS
+      _speakExerciseTitle();
     }
   }
 

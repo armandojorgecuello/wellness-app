@@ -94,11 +94,14 @@ android {
         }
     }
     
-    // Deshabilitar splits para Firebase App Distribution
-    // Firebase App Distribution requiere un solo archivo APK o AAB
+    // Configuración de splits para reducir tamaño del APK
     splits {
         abi {
-            isEnable = false
+            isEnable = true
+            reset()
+            // Solo incluir arm64-v8a (la arquitectura más común en dispositivos modernos)
+            include("arm64-v8a")
+            isUniversalApk = false
         }
     }
 }
