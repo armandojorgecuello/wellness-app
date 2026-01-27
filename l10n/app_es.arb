@@ -1,0 +1,571 @@
+{
+  "@@locale": "es",
+  "appName": "Wellness App",
+  "appTagline": "Tu viaje hacia el bienestar",
+  "welcome": "Bienvenido",
+  "email": "Email",
+  "password": "Contraseña",
+  "confirmPassword": "Confirmar Contraseña",
+  "fullName": "Nombre Completo",
+  "name": "Nombre",
+  "login": "Iniciar Sesión",
+  "signIn": "Iniciar Sesión",
+  "register": "Registrarse",
+  "signUp": "Regístrate",
+  "createAccount": "Crear Cuenta",
+  "beginYourJourney": "Comienza tu viaje hacia el bienestar",
+  "forgotPassword": "¿Olvidaste tu contraseña?",
+  "resetPassword": "Restablecer Contraseña",
+  "resetPasswordMessage": "Ingresa tu email y te enviaremos un enlace para restablecer tu contraseña",
+  "send": "Enviar",
+  "cancel": "Cancelar",
+  "dontHaveAccount": "¿No tienes cuenta? ",
+  "alreadyHaveAccount": "¿Ya tienes cuenta? ",
+  "home": "Inicio",
+  "insights": "Insights",
+  "profile": "Perfil",
+  "yourSummary": "Tu Resumen",
+  "appearance": "Apariencia",
+  "darkMode": "Modo oscuro",
+  "darkModeDescription": "Activa el tema oscuro para una mejor experiencia visual",
+  "notifications": "Notificaciones",
+  "dailyTips": "Consejos diarios",
+  "dailyTipsDescription": "Recibe un consejo de bienestar cada día",
+  "notificationTime": "Hora de notificación",
+  "selectTimeForTips": "Selecciona la hora para recibir consejos",
+  "sendTestNotification": "Enviar notificación de prueba",
+  "testNotificationSent": "Notificación de prueba enviada",
+  "account": "Cuenta",
+  "myData": "Mis Datos",
+  "exportMyData": "Exportar mis datos",
+  "deleteMyAccount": "Eliminar mi cuenta y datos",
+  "signOut": "Cerrar Sesión",
+  "deleteAccount": "Eliminar cuenta",
+  "deleteAccountConfirmation": "¿Estás seguro de que deseas eliminar tu cuenta y todos tus datos? Esta acción es irreversible.",
+  "confirmDeletion": "Confirmar eliminación",
+  "enterPasswordToConfirm": "Ingresa tu contraseña para confirmar:",
+  "deletePermanently": "Eliminar definitivamente",
+  "accountDeletedSuccessfully": "Cuenta eliminada correctamente",
+  "errorExportingData": "Error al exportar datos: {error}",
+  "@errorExportingData": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "errorDeletingAccount": "Error al eliminar cuenta: {error}",
+  "@errorDeletingAccount": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "myWellnessData": "Mis datos de Wellness App",
+  "errorLoadingData": "Error cargando datos",
+  "routeNotFound": "Ruta no encontrada: {route}",
+  "@routeNotFound": {
+    "placeholders": {
+      "route": {
+        "type": "String"
+      }
+    }
+  },
+  "pleaseEnterEmail": "Por favor ingresa tu email",
+  "pleaseEnterValidEmail": "Por favor ingresa un email válido",
+  "pleaseEnterPassword": "Por favor ingresa tu contraseña",
+  "passwordMinLength": "La contraseña debe tener al menos 8 caracteres",
+  "passwordMustContainUppercase": "La contraseña debe contener al menos una mayúscula",
+  "passwordMustContainLowercase": "La contraseña debe contener al menos una minúscula",
+  "passwordMustContainNumber": "La contraseña debe contener al menos un número",
+  "pleaseEnterName": "Por favor ingresa tu nombre",
+  "nameMinLength": "El nombre debe tener al menos 2 caracteres",
+  "nameMaxLength": "El nombre no puede exceder 50 caracteres",
+  "nameOnlyLetters": "El nombre solo puede contener letras",
+  "pleaseEnterPhone": "Por favor ingresa tu teléfono",
+  "pleaseEnterValidPhone": "Por favor ingresa un teléfono válido",
+  "pleaseConfirmPassword": "Por favor confirma tu contraseña",
+  "passwordsDoNotMatch": "Las contraseñas no coinciden",
+  "pleaseEnterValidAmount": "Por favor ingresa un monto válido",
+  "amountMustBePositive": "El monto debe ser mayor a cero",
+  "amountTooLarge": "El monto es demasiado grande (máximo 1,000,000)",
+  "pleaseEnter": "Por favor ingresa {field}",
+  "@pleaseEnter": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "mustBeAtLeast": "{field} debe tener al menos {min} caracteres",
+  "@mustBeAtLeast": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      },
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "cannotExceed": "{field} no puede exceder {max} caracteres",
+  "@cannotExceed": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "emailHint": "tu@email.com",
+  "error": "Error",
+  "loading": "Cargando...",
+  "language": "Idioma",
+  "spanish": "Español",
+  "english": "Inglés",
+  "settings": "Configuración",
+  "settingsDescription": "Gestiona tus preferencias y cuenta",
+  "hello": "Hola",
+  "howDoYouFeelToday": "¿Cómo te sientes hoy?",
+  "user": "Usuario",
+  "memberSince": "Miembro desde {date}",
+  "@memberSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dailyCheckIn": "Check-in Diario",
+  "checkIn": "Check-in",
+  "newCheckIn": "Nuevo Check-in",
+  "checkInSavedSuccessfully": "Check-in guardado exitosamente",
+  "errorSavingCheckIn": "Error al guardar el check-in",
+  "emotionalState": "Estado Emocional",
+  "health": "Salud",
+  "finance": "Finanzas",
+  "stress": "Estrés",
+  "chatWithAI": "Chat con IA",
+  "clearChat": "Limpiar chat",
+  "add": "Agregar",
+  "addExpense": "Agregar Gasto",
+  "howWasYourFinancialDay": "¿Cómo estuvo tu día financiero?",
+  "didYouHaveFinancialWorriesToday": "¿Tuviste preocupaciones financieras hoy?",
+  "emailLabel": "Email",
+  "registrationDate": "Fecha de registro",
+  "about": "Acerca de",
+  "appVersion": "Wellness App v1.0.0",
+  "next": "Siguiente",
+  "previous": "Anterior",
+  "save": "Guardar",
+  "continueButton": "Continuar",
+  "back": "Atrás",
+  "finish": "Finalizar",
+  "amount": "Monto",
+  "category": "Categoría",
+  "food": "Alimentación",
+  "transport": "Transporte",
+  "entertainment": "Entretenimiento",
+  "health": "Salud",
+  "housing": "Vivienda",
+  "other": "Otro",
+  "generateNewInsights": "Generar nuevos insights",
+  "generalSummary": "Resumen General",
+  "averageMood": "Ánimo Promedio",
+  "sleepHours": "Horas de Sueño",
+  "stressLevel": "Nivel de Estrés",
+  "expenses": "Gastos",
+  "last30Days": "Últimos 30 días",
+  "average": "Promedio",
+  "thisMonth": "Este mes",
+  "recentInsights": "Insights Recientes",
+  "viewAll": "Ver todos",
+  "noInsightsYet": "Sin insights aún",
+  "noInsightsMessage": "Registra datos durante algunos días para recibir análisis personalizados",
+  "chatGreeting": "Hola, soy tu asistente de bienestar",
+  "chatDescription": "Pregúntame sobre tus patrones, correlaciones o cualquier aspecto de tu bienestar integral",
+  "correlations": "Correlaciones",
+  "recommendations": "Recomendaciones",
+  "now": "Ahora",
+  "generating": "Generando...",
+  "generateInsights": "Generar Insights",
+  "work": "Trabajo",
+  "family": "Familia",
+  "money": "Dinero",
+  "relationships": "Relaciones",
+  "time": "Tiempo",
+  "future": "Futuro",
+  "mainInsight": "Insight Principal",
+  "identifiedPatterns": "Patrones Identificados",
+  "howDidYouHandleStressToday": "¿Cómo manejaste el estrés hoy?",
+  "stressLevelTitle": "Nivel de Estrés",
+  "stressLevelLabel": "Nivel de estrés: {level}/10",
+  "@stressLevelLabel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "stressFactors": "Factores estresantes:",
+  "minutesAgo": "Hace {minutes}m",
+  "@minutesAgo": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursAgo": "Hace {hours}h",
+  "@hoursAgo": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "howDoYouFeelToday": "¿Cómo te sientes hoy?",
+  "moodLevel": "Nivel de ánimo: {level}/10",
+  "@moodLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "predominantEmotions": "Emociones predominantes:",
+  "joy": "😊 Alegría",
+  "sadness": "😢 Tristeza",
+  "anxiety": "😰 Ansiedad",
+  "anger": "😡 Enojo",
+  "calm": "😌 Calma",
+  "tired": "😴 Cansancio",
+  "gratitude": "🤗 Gratitud",
+  "frustration": "😔 Frustración",
+  "additionalNotes": "Notas adicionales (opcional)",
+  "additionalNotesHint": "¿Qué eventos significativos ocurrieron hoy?",
+  "howDidYouTakeCareOfYourBodyToday": "¿Cómo cuidaste tu cuerpo hoy?",
+  "sleepHoursLabel": "Horas de sueño: {hours}h",
+  "@sleepHoursLabel": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "exerciseMinutes": "Minutos de ejercicio: {minutes} min",
+  "@exerciseMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "nutrition": "Alimentación:",
+  "healthy": "🥗 Saludable",
+  "processed": "🍔 Procesada",
+  "sweets": "🍰 Dulces",
+  "dailyRecommendation": "Recomendación del día",
+  "recordYourCurrentState": "Registra tu estado actual para recibir recomendaciones personalizadas",
+  "doCheckIn": "Hacer Check-in",
+  "writeYourMessage": "Escribe tu mensaje...",
+  "todaysExpenses": "Gastos del día:",
+  "noExpensesRecordedToday": "No has registrado gastos hoy",
+  "impact": "Impacto: {impact}",
+  "@impact": {
+    "placeholders": {
+      "impact": {
+        "type": "String"
+      }
+    }
+  },
+  "errorRegistering": "Error al registrar",
+  "high": "Alta",
+  "medium": "Media",
+  "low": "Baja",
+  "goals": "Objetivos",
+  "habits": "Hábitos",
+  "badges": "Logros",
+  "myGoals": "Mis Objetivos",
+  "myHabits": "Mis Hábitos",
+  "myBadges": "Mis Logros",
+  "createGoal": "Crear Objetivo",
+  "createHabit": "Crear Hábito",
+  "goalTitle": "Título del objetivo",
+  "habitName": "Nombre del hábito",
+  "description": "Descripción",
+  "targetValue": "Valor objetivo",
+  "unit": "Unidad",
+  "frequency": "Frecuencia",
+  "daily": "Diario",
+  "weekly": "Semanal",
+  "monthly": "Mensual",
+  "type": "Tipo",
+  "sleep": "Dormir",
+  "exercise": "Ejercicio",
+  "finance": "Finanzas",
+  "mood": "Ánimo",
+  "stress": "Estrés",
+  "custom": "Personalizado",
+  "meditation": "Meditación",
+  "reading": "Lectura",
+  "water": "Agua",
+  "streak": "Racha",
+  "currentStreak": "Racha actual",
+  "longestStreak": "Racha más larga",
+  "days": "días",
+  "complete": "Completar",
+  "completed": "Completado",
+  "active": "Activo",
+  "paused": "Pausado",
+  "archived": "Archivado",
+  "noGoals": "No tienes objetivos aún",
+  "noGoalsMessage": "Crea tu primer objetivo para comenzar tu viaje hacia el bienestar",
+  "noHabits": "No tienes hábitos aún",
+  "noHabitsMessage": "Crea tu primer hábito para construir rutinas saludables",
+  "noBadges": "Aún no has ganado logros",
+  "noBadgesMessage": "Completa objetivos y mantén rachas para ganar logros",
+  "addGoal": "Agregar Objetivo",
+  "addHabit": "Agregar Hábito",
+  "editGoal": "Editar Objetivo",
+  "editHabit": "Editar Hábito",
+  "deleteGoal": "Eliminar Objetivo",
+  "deleteHabit": "Eliminar Hábito",
+  "deleteGoalConfirmation": "¿Estás seguro de que deseas eliminar este objetivo?",
+  "deleteHabitConfirmation": "¿Estás seguro de que deseas eliminar este hábito?",
+  "reminder": "Recordatorio",
+  "setReminder": "Configurar recordatorio",
+  "reminderTime": "Hora del recordatorio",
+  "save": "Guardar",
+  "cancel": "Cancelar",
+  "goalCompleted": "¡Objetivo completado!",
+  "habitCompleted": "¡Hábito completado!",
+  "streakMilestone": "¡Racha de {days} días!",
+  "@streakMilestone": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "newBadgeEarned": "¡Nuevo logro desbloqueado!",
+  "hours": "horas",
+  "times": "veces",
+  "perWeek": "por semana",
+  "perMonth": "por mes",
+  "routines": "Rutinas",
+  "routinesAndExercises": "Rutinas y Ejercicios",
+  "breathing": "Respiración",
+  "meditation": "Meditación",
+  "exerciseRoutines": "Rutinas de Ejercicio",
+  "stressManagement": "Manejo de Estrés",
+  "noRoutinesYet": "No hay rutinas disponibles aún",
+  "benefits": "Beneficios",
+  "exercises": "Ejercicios",
+  "difficulty": "Dificultad",
+  "minutes": "minutos",
+  "startRoutine": "Comenzar Rutina",
+  "routineCompleted": "¡Rutina Completada!",
+  "routineCompletedSuccessfully": "Has completado la rutina exitosamente",
+  "errorSavingRoutine": "Error al guardar la rutina",
+  "exitRoutine": "Salir de la Rutina",
+  "exitRoutineConfirmation": "¿Estás seguro de que deseas salir? Tu progreso no se guardará.",
+  "exit": "Salir",
+  "previous": "Anterior",
+  "breathingAndMeditation": "Respiración y Meditación",
+  "suggestedRoutines": "Rutinas Sugeridas",
+  "basedOnYourCheckIn": "Basado en tu check-in de hoy",
+  "completeRoutineFromCheckIn": "Completar Rutina desde Check-in",
+  "viewRoutines": "Ver Rutinas",
+  "viewAllRoutines": "Ver Todas las Rutinas",
+  "exercisesDescription": "Ejercicios guiados de respiración, meditación y más",
+  "exerciseDisclaimer": "Aviso Legal",
+  "exerciseDisclaimerText": "Los ejercicios y técnicas presentados en esta aplicación son de dominio público y han sido obtenidos de fuentes disponibles en internet. Esta aplicación solo proporciona acceso a esta información y no se hace responsable del uso que se le dé a estos ejercicios. Siempre consulte con un profesional de la salud antes de comenzar cualquier rutina de ejercicio o técnica de respiración, especialmente si tiene condiciones médicas preexistentes.",
+  "enableVoiceInstructions": "Activar instrucciones de voz",
+  "disableVoiceInstructions": "Desactivar instrucciones de voz",
+  "community": "Comunidad",
+  "feed": "Feed",
+  "groups": "Grupos",
+  "challenges": "Desafíos",
+  "delete": "Eliminar",
+  "justNow": "Ahora mismo",
+  "daysAgo": "Hace {days}d",
+  "@daysAgo": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "members": "miembros",
+  "join": "Unirse",
+  "leave": "Salir",
+  "fitness": "Fitness",
+  "mindfulness": "Mindfulness",
+  "general": "General",
+  "daysRemaining": "{days} días restantes",
+  "@daysRemaining": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "target": "Objetivo",
+  "yourProgress": "Tu Progreso",
+  "joinChallenge": "Unirse al Desafío",
+  "leaderboard": "Clasificación",
+  "participants": "participantes",
+  "shareAchievement": "Compartir Logro",
+  "createPost": "Crear Publicación",
+  "createGroup": "Crear Grupo",
+  "joinGroup": "Unirse al Grupo",
+  "leaveGroup": "Salir del Grupo",
+  "myGroups": "Mis Grupos",
+  "suggestedGroups": "Grupos Sugeridos",
+  "noPostsYet": "Sin publicaciones aún",
+  "beFirstToPost": "¡Sé el primero en publicar!",
+  "beFirstToShare": "¡Sé el primero en compartir un logro!",
+  "shareWithGroup": "Compartir con {groupName}",
+  "@shareWithGroup": {
+    "placeholders": {
+      "groupName": {
+        "type": "String"
+      }
+    }
+  },
+  "whatsOnYourMind": "¿Qué tienes en mente?",
+  "shareYourProgress": "Comparte tu progreso, logros o pensamientos...",
+  "contentTooShort": "El contenido debe tener al menos 3 caracteres",
+  "imagesComingSoon": "La subida de imágenes estará disponible pronto",
+  "postCreated": "¡Publicación creada!",
+  "errorCreatingPost": "Error al crear la publicación",
+  "deletePostConfirmation": "¿Estás seguro de que quieres eliminar esta publicación?",
+  "deletePost": "Eliminar Publicación",
+  "chat": "Chat",
+  "retry": "Reintentar",
+  "noGroupsYet": "No te has unido a ningún grupo",
+  "findGroups": "Encuentra grupos que coincidan con tus metas",
+  "noChallengesActive": "Sin desafíos activos",
+  "checkBackSoon": "¡Vuelve pronto para nuevos desafíos!",
+  "like": "Me gusta",
+  "comment": "Comentar",
+  "comments": "Comentarios",
+  "writeComment": "Escribe un comentario...",
+  "postShared": "¡Logro compartido!",
+  "groupJoined": "¡Te uniste al grupo!",
+  "groupLeft": "Saliste del grupo",
+  "challengeJoined": "¡Te uniste al desafío!",
+  "searchGroups": "Buscar grupos...",
+  "rank": "Posición",
+  "progress": "Progreso",
+  "weeklyChallenge": "Desafío Semanal",
+  "activeChallenges": "Desafíos Activos",
+  "groupChat": "Chat del Grupo",
+  "sendMessage": "Enviar mensaje",
+  "typeMessage": "Escribe un mensaje...",
+  "groupName": "Nombre del Grupo",
+  "publicGroup": "Grupo Público",
+  "publicGroupDescription": "Los grupos públicos pueden ser encontrados por otros usuarios",
+  "createChallenge": "Crear Desafío",
+  "challengeCreated": "¡Desafío creado!",
+  "errorCreatingChallenge": "Error al crear el desafío",
+  "errorCreatingGroup": "Error al crear el grupo",
+  "groupCreated": "¡Grupo creado!",
+  "steps": "Pasos",
+  "savings": "Ahorros",
+  "hydration": "Hidratación",
+  "welcomeToGroup": "¡Bienvenido al grupo!",
+  "emergencyMode": "Modo Crisis/Emergencia",
+  "emergencyButton": "Botón de Emergencia",
+  "emergencyButtonDescription": "Presiona para llamar a emergencias y notificar a tu contacto de emergencia",
+  "callEmergency": "Llamar a Emergencias",
+  "emergencyActionTriggered": "Llamada de emergencia iniciada y SMS enviado a tu contacto de emergencia",
+  "emergencyActionError": "Error al activar la acción de emergencia. Por favor intenta de nuevo.",
+  "emergencyResources": "Recursos de Emergencia",
+  "nationalSuicidePrevention": "Línea Nacional de Prevención del Suicidio",
+  "nationalSuicidePreventionDescription": "Línea de ayuda 24/7 para crisis de salud mental",
+  "crisisTextLine": "Línea de Texto de Crisis",
+  "crisisTextLineDescription": "Envía HOME al 741741 para apoyo por texto",
+  "mentalHealthHotline": "Línea de Salud Mental",
+  "mentalHealthHotlineDescription": "Línea de ayuda para salud mental y abuso de sustancias",
+  "personalizedActionPlan": "Plan de Acción Personalizado",
+  "refresh": "Actualizar",
+  "noActionPlanAvailable": "No hay plan de acción disponible",
+  "errorGeneratingActionPlan": "Error al generar el plan de acción",
+  "emergencyContacts": "Contactos de Emergencia",
+  "addContact": "Agregar",
+  "noEmergencyContacts": "No tienes contactos de emergencia configurados",
+  "addFirstContact": "Agregar Primer Contacto",
+  "addEmergencyContact": "Agregar Contacto de Emergencia",
+  "editEmergencyContact": "Editar Contacto de Emergencia",
+  "deleteEmergencyContact": "Eliminar Contacto de Emergencia",
+  "deleteEmergencyContactConfirmation": "¿Estás seguro de que deseas eliminar este contacto de emergencia?",
+  "contactNameHint": "Nombre del contacto",
+  "phoneNumber": "Número de Teléfono",
+  "relationship": "Relación",
+  "relationshipHint": "Ej: Familia, Amigo, Terapeuta",
+  "setAsPrimary": "Marcar como principal",
+  "primary": "Principal",
+  "edit": "Editar",
+  "errorCallingContact": "Error al llamar al contacto",
+  "customEmergencyNumber": "Número de Emergencia Personalizado",
+  "customEmergencyNumberDescription": "Puedes configurar un número de emergencia personalizado que se mostrará en el botón principal.",
+  "addCustomNumber": "Agregar Número Personalizado",
+  "configuredNumber": "Número configurado:",
+  "enterCustomEmergencyNumber": "Ingresa el número de emergencia que deseas usar. Este número se mostrará en el botón principal de emergencia.",
+  "customNumberLabel": "Número de emergencia",
+  "customNumberHint": "911, 112, etc.",
+  "removeCustomNumber": "Eliminar Número Personalizado",
+  "removeCustomNumberConfirmation": "¿Estás seguro de que deseas eliminar tu número de emergencia personalizado? Se usará el número predeterminado de tu país.",
+  "personalizedNumber": "Número personalizado",
+  "smartReminders": "Recordatorios Inteligentes",
+  "smartRemindersDescription": "Recordatorios contextuales basados en tus patrones y estado de bienestar",
+  "enableSmartReminders": "Activar Recordatorios Inteligentes",
+  "contextualReminders": "Recordatorios Contextuales",
+  "contextualRemindersDescription": "Recordatorios después de días estresantes o cuando detectamos patrones",
+  "hydrationReminders": "Recordatorios de Hidratación",
+  "hydrationRemindersDescription": "Recibe recordatorios cada 2 horas para mantenerte hidratado",
+  "restReminders": "Recordatorios de Descanso",
+  "restRemindersDescription": "Recordatorios para relajarte y prepararte para descansar",
+  "patternBasedReminders": "Recordatorios Basados en Patrones",
+  "patternBasedRemindersDescription": "Recordatorios basados en patrones detectados en tus datos",
+  "remindersEnabled": "Recordatorios activados",
+  "remindersDisabled": "Recordatorios desactivados",
+  "riskAlerts": "Alertas de Riesgo",
+  "riskAlertsDescription": "Envía alertas automáticas a tu contacto de emergencia cuando se detecten factores de riesgo (estrés extremo, ánimo muy bajo, etc.)",
+  "enableRiskAlerts": "Activar Alertas de Riesgo",
+  "riskAlertSent": "Alerta de riesgo enviada a tu contacto de emergencia",
+  "noEmergencyContactConfigured": "No hay contacto de emergencia configurado. Configura uno en la página de emergencias para recibir alertas.",
+  "backgroundNotifications": "Notificaciones en Segundo Plano",
+  "backgroundNotificationsDescription": "Configura los permisos para que las notificaciones funcionen cuando la app está cerrada",
+  "allPermissionsGranted": "Todos los permisos concedidos",
+  "notificationsWillWorkInBackground": "Las notificaciones funcionarán aunque la app esté cerrada",
+  "exactAlarmPermission": "Permiso de Alarmas Exactas",
+  "exactAlarmPermissionDescription": "Requerido para notificaciones a horas exactas",
+  "permissionRequested": "Permiso solicitado. Por favor concédelo en configuración si se te solicita.",
+  "enable": "Activar",
+  "batteryOptimization": "Optimización de Batería",
+  "batteryOptimizationDescription": "Desactiva la optimización de batería para que las notificaciones no sean bloqueadas",
+  "configure": "Configurar",
+  "welcomeToWellness": "Bienvenido a Wellness App",
+  "welcomeSubtitle": "Tu viaje hacia el bienestar integral",
+  "emotionalWellness": "Bienestar Emocional",
+  "emotionalWellnessDescription": "Registra tus emociones diarias y mantén un seguimiento de tu estado de ánimo para entender mejor tus patrones emocionales.",
+  "physicalWellness": "Bienestar Físico",
+  "physicalWellnessDescription": "Monitorea tu sueño, ejercicio y alimentación para mantener un estilo de vida saludable y equilibrado.",
+  "financialWellness": "Bienestar Financiero",
+  "financialWellnessDescription": "Lleva un registro de tus gastos y preocupaciones financieras para tener mayor control y tranquilidad económica.",
+  "stressManagement": "Manejo del Estrés",
+  "stressManagementDescription": "Identifica tus factores estresantes y aprende técnicas para manejarlos de manera efectiva.",
+  "getStarted": "Comenzar",
+  "skip": "Omitir",
+  "today": "Hoy",
+  "yesterday": "Ayer",
+  "noNotifications": "No hay notificaciones",
+  "markAllAsRead": "Marcar todas como leídas",
+  "allNotificationsMarkedAsRead": "Todas las notificaciones marcadas como leídas"
+}

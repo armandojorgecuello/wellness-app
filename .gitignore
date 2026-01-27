@@ -1,0 +1,253 @@
+# Environment variables - NUNCA COMMITEAR
+.env
+*.env.local
+
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# The .vscode folder contains launch configuration and tasks you configure in
+# VS Code which you may wish to be included in version control, so this line
+# is commented out by default.
+#.vscode/
+
+# Flutter/Dart/Pub related
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+/coverage/
+
+# Symbolication related
+app.*.symbols
+
+# Obfuscation related
+app.*.map.json
+
+# Android Studio will place build artifacts here
+/android/app/debug
+/android/app/profile
+/android/app/release
+
+# Firebase configuration files (contienen claves de API)
+android/app/google-services.json
+ios/Runner/GoogleService-Info.plist
+**/google-services.json
+**/GoogleService-Info.plist
+*.google-services.json
+*.GoogleService-Info.plist
+
+# Android signing keys (NUNCA commitees)
+*.jks
+*.keystore
+*.key
+key.properties
+keystore.properties
+release.keystore
+debug.keystore
+app.keystore
+
+# Environment variables y archivos de configuración sensibles
+.env
+.env.local
+.env.*.local
+.env.production
+.env.development
+.env.staging
+*.env
+!.env.example
+!.env.template
+
+# Archivos de configuración de IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Archivos de logs y temporales
+*.log
+*.tmp
+*.temp
+logs/
+tmp/
+temp/
+
+# Archivos de backup
+*.bak
+*.backup
+*~
+*.orig
+
+# Archivos de sistema
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# Archivos de certificados y claves
+*.p12
+*.pem
+*.cer
+*.crt
+*.key
+*.p8
+*.mobileprovision
+*.provisionprofile
+
+# Archivos de configuración local
+local.properties
+local_config.dart
+config_local.dart
+
+# Archivos de Firebase
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+
+# Archivos de análisis y reportes
+coverage/
+*.lcov
+test/.test_coverage.dart
+
+# Archivos de build específicos
+*.apk
+*.aab
+*.ipa
+*.app
+*.dSYM.zip
+*.dSYM
+
+# Archivos de Flutter específicos
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+build/
+.dart_tool/
+
+# Archivos de macOS
+*.pbxuser
+!default.pbxuser
+*.mode1v3
+!default.mode1v3
+*.mode2v3
+!default.mode2v3
+*.perspectivev3
+!default.perspectivev3
+xcuserdata/
+*.xccheckout
+*.moved-aside
+DerivedData/
+*.hmap
+*.ipa
+*.xcuserstate
+project.xcworkspace/
+
+# Archivos de Android específicos
+*.iml
+.gradle/
+local.properties
+*.ap_
+*.apk
+*.aab
+*.dex
+*.class
+bin/
+gen/
+out/
+.gradle/
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+*.hprof
+
+# Archivos de iOS específicos
+**/DerivedData/
+*.pbxuser
+!default.pbxuser
+*.mode1v3
+!default.mode1v3
+*.mode2v3
+!default.mode2v3
+*.perspectivev3
+!default.perspectivev3
+xcuserdata/
+*.xccheckout
+*.moved-aside
+DerivedData
+*.hmap
+*.ipa
+*.xcuserstate
+project.xcworkspace/
+*.xcworkspace
+!default.xcworkspace
+Pods/
+*.xcuserdatad
+
+# Archivos de Windows
+*.lnk
+*.stackdump
+
+# Archivos de Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+# Archivos de Node.js (si hay funciones de Firebase)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+yarn.lock
+.npm
+.eslintcache
+
+# Archivos de Python (si hay scripts)
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+.venv
+
+# Archivos de secrets y tokens
+secrets.json
+tokens.json
+credentials.json
+*.secret
+*.token

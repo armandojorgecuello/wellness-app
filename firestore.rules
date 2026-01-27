@@ -1,0 +1,283 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Función helper para verificar que el usuario está autenticado
+    // y accede solo a sus propios datos
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+    
+    // Función para validar que los campos requeridos existen
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+    
+    // Reglas para el documento principal del usuario
+    match /users/{userId} {
+      // Lectura: solo el propietario
+      allow read: if isOwner(userId);
+      
+      // Creación: usuario autenticado creando su propio documento
+      allow create: if isOwner(userId) 
+        && hasRequiredFields(['name', 'email'])
+        && request.resource.data.email == request.auth.token.email
+        && 'createdAt' in request.resource.data;
+      
+      // Actualización: solo el propietario, no puede cambiar email ni createdAt
+      allow update: if isOwner(userId)
+        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['email', 'createdAt']));
+      
+      // Eliminar: solo el propietario
+      allow delete: if isOwner(userId);
+      
+      // Subcolección: emotions
+      match /emotions/{documentId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId);
+        allow update: if isOwner(userId);
+        allow delete: if isOwner(userId);
+      }
+      
+      // Subcolección: health
+      match /health/{documentId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId);
+        allow update: if isOwner(userId);
+        allow delete: if isOwner(userId);
+      }
+      
+      // Subcolección: finances
+      match /finances/{documentId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId);
+        allow update: if isOwner(userId);
+        allow delete: if isOwner(userId);
+      }
+      
+      // Subcolección: stress
+      match /stress/{documentId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId);
+        allow update: if isOwner(userId);
+        allow delete: if isOwner(userId);
+      }
+      
+      // Subcolección: insights
+      match /insights/{documentId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId);
+        allow update: if isOwner(userId);
+        allow delete: if isOwner(userId);
+      }
+      
+      // Subcolección: goals
+      match /goals/{documentId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId);
+        allow update: if isOwner(userId);
+        allow delete: if isOwner(userId);
+      }
+      
+      // Subcolección: habits
+      match /habits/{documentId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId);
+        allow update: if isOwner(userId);
+        allow delete: if isOwner(userId);
+      }
+      
+      // Subcolección: badges
+      match /badges/{documentId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId);
+        allow update: if isOwner(userId);
+        allow delete: if isOwner(userId);
+      }
+      
+      // Subcolección: alerts
+      match /alerts/{documentId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId);
+        allow update: if isOwner(userId);
+        allow delete: if isOwner(userId);
+      }
+      
+      // Subcolección: routine_completions
+      match /routine_completions/{documentId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId)
+          && hasRequiredFields(['user_id', 'routine_id', 'routine_title', 'completed_at', 'duration_seconds', 'completed'])
+          && request.resource.data.user_id == userId;
+        allow update: if isOwner(userId);
+        allow delete: if isOwner(userId);
+      }
+      
+      // Subcolección: emergency_contacts
+      match /emergency_contacts/{contactId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId)
+          && hasRequiredFields(['name', 'phoneNumber', 'createdAt'])
+          && request.resource.data.name is string
+          && request.resource.data.phoneNumber is string
+          && request.resource.data.isPrimary is bool;
+        allow update: if isOwner(userId)
+          && request.resource.data.name is string
+          && request.resource.data.phoneNumber is string
+          && request.resource.data.isPrimary is bool;
+        allow delete: if isOwner(userId);
+      }
+      
+      // Subcolección: ai_usage (para rate limiting)
+      match /ai_usage/{documentId} {
+        allow read: if isOwner(userId);
+        allow write: if isOwner(userId);
+      }
+      
+      // Subcolección: notifications
+      match /notifications/{notificationId} {
+        allow read: if isOwner(userId);
+        allow write: if false; // Solo Cloud Functions pueden escribir
+      }
+    }
+    
+    // ============== AI CACHE (Compartido) ==============
+    match /ai_cache/{document=**} {
+      // Solo lectura para usuarios autenticados
+      allow read: if request.auth != null;
+      // Solo Cloud Functions pueden escribir
+      allow write: if false;
+    }
+    
+    // ============== DAILY TIPS (Compartido) ==============
+    match /daily_tips/{document} {
+      // Solo lectura para usuarios autenticados
+      allow read: if request.auth != null;
+      // Solo Cloud Functions pueden escribir
+      allow write: if false;
+    }
+    
+    // ============== COMMUNITY POSTS ==============
+    match /community_posts/{postId} {
+      // Todos pueden leer posts públicos
+      allow read: if request.auth != null;
+      
+      // Solo usuarios autenticados pueden crear posts
+      allow create: if request.auth != null
+        && request.resource.data.author_id == request.auth.uid
+        && hasRequiredFields(['author_id', 'author_name', 'type', 'title', 'created_at']);
+      
+      // Solo el autor puede actualizar (para likes)
+      allow update: if request.auth != null
+        && (resource.data.author_id == request.auth.uid
+            || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['liked_by', 'likes_count']));
+      
+      // Solo el autor puede eliminar
+      allow delete: if request.auth != null
+        && resource.data.author_id == request.auth.uid;
+    }
+    
+    // ============== SUPPORT GROUPS ==============
+    match /support_groups/{groupId} {
+      // Todos pueden leer grupos públicos, miembros pueden leer cualquier grupo
+      allow read: if request.auth != null
+        && (resource.data.is_public == true
+            || request.auth.uid in resource.data.get('member_ids', []));
+      
+      // Solo usuarios autenticados pueden crear grupos
+      allow create: if request.auth != null
+        && request.resource.data.creator_id == request.auth.uid
+        && hasRequiredFields(['name', 'description', 'category', 'creator_id', 'created_at']);
+      
+      // Creador y miembros pueden actualizar (para join/leave)
+      allow update: if request.auth != null
+        && (resource.data.creator_id == request.auth.uid
+            || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['member_ids', 'members_count', 'last_activity_at']));
+      
+      // Solo el creador puede eliminar
+      allow delete: if request.auth != null
+        && resource.data.creator_id == request.auth.uid;
+      
+      // ============== GROUP MESSAGES ==============
+      match /messages/{messageId} {
+        // Solo miembros pueden leer mensajes
+        allow read: if request.auth != null
+          && request.auth.uid in get(/databases/$(database)/documents/support_groups/$(groupId)).data.get('member_ids', []);
+        
+        // Solo miembros pueden enviar mensajes
+        allow create: if request.auth != null
+          && request.auth.uid in get(/databases/$(database)/documents/support_groups/$(groupId)).data.get('member_ids', [])
+          && request.resource.data.sender_id == request.auth.uid
+          && hasRequiredFields(['group_id', 'sender_id', 'sender_name', 'content', 'timestamp']);
+        
+        // No se permiten actualizaciones ni eliminaciones de mensajes
+        allow update, delete: if false;
+      }
+      
+      // ============== GROUP POSTS (FEEDS) ==============
+      match /posts/{postId} {
+        // Solo miembros pueden leer posts
+        allow read: if request.auth != null
+          && request.auth.uid in get(/databases/$(database)/documents/support_groups/$(groupId)).data.get('member_ids', []);
+        
+        // Solo miembros pueden crear posts
+        allow create: if request.auth != null
+          && request.auth.uid in get(/databases/$(database)/documents/support_groups/$(groupId)).data.get('member_ids', [])
+          && request.resource.data.author_id == request.auth.uid
+          && hasRequiredFields(['group_id', 'author_id', 'author_name', 'content', 'created_at']);
+        
+        // Solo el autor puede actualizar (para likes)
+        allow update: if request.auth != null
+          && (resource.data.author_id == request.auth.uid
+              || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['liked_by', 'likes_count']));
+        
+        // Solo el autor puede eliminar
+        allow delete: if request.auth != null
+          && resource.data.author_id == request.auth.uid;
+      }
+    }
+    
+    // ============== WEEKLY CHALLENGES ==============
+    match /weekly_challenges/{challengeId} {
+      // Todos pueden leer desafíos activos
+      allow read: if request.auth != null;
+      
+      // Solo usuarios autenticados pueden crear desafíos
+      allow create: if request.auth != null
+        && hasRequiredFields(['title', 'description', 'type', 'target_value', 'unit', 'start_date', 'end_date', 'is_active']);
+      
+      // Solo el creador puede actualizar
+      allow update: if request.auth != null
+        && (resource.data.creator_id == null
+            || resource.data.creator_id == request.auth.uid);
+      
+      // Solo el creador puede eliminar
+      allow delete: if request.auth != null
+        && (resource.data.creator_id == null
+            || resource.data.creator_id == request.auth.uid);
+      
+      // ============== CHALLENGE PARTICIPANTS ==============
+      match /participants/{userId} {
+        // Todos los participantes pueden leer el leaderboard
+        allow read: if request.auth != null;
+        
+        // Cualquier usuario autenticado puede unirse
+        allow create: if request.auth != null
+          && request.resource.data.user_id == request.auth.uid
+          && hasRequiredFields(['user_id', 'user_name', 'current_progress']);
+        
+        // Solo el propio usuario puede actualizar su progreso
+        allow update: if request.auth != null
+          && userId == request.auth.uid;
+        
+        // No se permiten eliminaciones
+        allow delete: if false;
+      }
+    }
+    
+    // Bloquear acceso a cualquier otra colección no definida
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
