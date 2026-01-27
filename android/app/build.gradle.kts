@@ -8,6 +8,7 @@ plugins {
     id("kotlin-android")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
+    id("com.google.firebase.appdistribution")
 }
 
 android {
@@ -78,21 +79,28 @@ android {
             // Optimizaciones adicionales para reducir tamaño
             isDebuggable = false
             isJniDebuggable = false
-            isRenderscriptDebuggable = false
+            
+            // Configuración de Firebase App Distribution
+            firebaseAppDistribution {
+                appId = "1:921038937535:android:30ccf5bf690158094c550a"
+                releaseNotes = "Build de producción"
+                // Usar APK (AAB requiere vinculación con Google Play)
+                artifactType = "APK"
+                // Descomentar y configurar cuando crees el grupo en Firebase Console:
+                // groups = "testers"
+                // O especificar emails directamente:
+                // testers = "email1@example.com,email2@example.com"
+            }
         }
     }
     
-    // Dividir APKs por ABI para reducir tamaño
-    // Solo se activa cuando se usa --split-per-abi en el comando de Flutter
-    // Para builds normales, Flutter maneja las ABIs automáticamente
-    // splits {
-    //     abi {
-    //         isEnable = true
-    //         reset()
-    //         include("armeabi-v7a", "arm64-v8a", "x86_64")
-    //         isUniversalApk = false
-    //     }
-    // }
+    // Deshabilitar splits para Firebase App Distribution
+    // Firebase App Distribution requiere un solo archivo APK o AAB
+    splits {
+        abi {
+            isEnable = false
+        }
+    }
 }
 
 flutter {
