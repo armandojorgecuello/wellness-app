@@ -2,6 +2,8 @@
 // Project: wellness-app-6ed08
 // MODIFICADO: Usando variables de entorno para seguridad
 
+import 'dart:core' show UnsupportedError;
+
 import 'package:firebase_core/firebase_core.dart' show FirebaseOptions;
 import 'package:flutter/foundation.dart'
     show defaultTargetPlatform, kIsWeb, TargetPlatform;

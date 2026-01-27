@@ -79,7 +79,7 @@ dependencies:
 
   # Animations
   lottie: ^3.1.2
-  confetti: ^0.7.0
+  confetti: ^0.7.0  # Se usa en check_in_scaffold
 
 dev_dependencies:
   flutter_test:

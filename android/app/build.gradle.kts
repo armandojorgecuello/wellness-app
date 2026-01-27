@@ -53,7 +53,9 @@ android {
                 keyPassword = keystoreProperties.getProperty("keyPassword") ?: ""
                 val storeFileProp = keystoreProperties.getProperty("storeFile")
                 if (storeFileProp != null) {
-                    storeFile = file(storeFileProp)
+                    // El keystore está en android/app/upload-keystore.jks
+                    // Usar rootProject para construir la ruta correctamente
+                    storeFile = rootProject.file("app/$storeFileProp")
                 }
                 storePassword = keystoreProperties.getProperty("storePassword") ?: ""
             }
@@ -62,12 +64,8 @@ android {
 
     buildTypes {
         release {
-            // Usar signing config de release si existe, sino usar debug (solo para desarrollo)
-            signingConfig = if (signingConfigs.findByName("release") != null) {
-                signingConfigs.getByName("release")
-            } else {
-                signingConfigs.getByName("debug")
-            }
+            // Usar signing config de release (producción)
+            signingConfig = signingConfigs.getByName("release")
             
             // Habilitar minificación y ofuscación
             isMinifyEnabled = true
@@ -76,6 +74,11 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            
+            // Optimizaciones adicionales para reducir tamaño
+            isDebuggable = false
+            isJniDebuggable = false
+            isRenderscriptDebuggable = false
         }
     }
     
