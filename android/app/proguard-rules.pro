@@ -12,7 +12,7 @@
 -dontwarn com.google.firebase.**
 -dontwarn com.google.android.gms.**
 
-# Gson (usado por Firebase)
+# Gson (usado por Firebase y flutter_local_notifications)
 -keepattributes Signature
 -keepattributes *Annotation*
 -dontwarn sun.misc.**
@@ -20,6 +20,14 @@
 -keep class * implements com.google.gson.TypeAdapterFactory
 -keep class * implements com.google.gson.JsonSerializer
 -keep class * implements com.google.gson.JsonDeserializer
+
+# CRÍTICO: Preservar TypeToken para que Gson funcione con genéricos
+-keep class com.google.gson.reflect.TypeToken { *; }
+-keep class * extends com.google.gson.reflect.TypeToken
+
+# Flutter Local Notifications Plugin
+-keep class com.dexterous.** { *; }
+-dontwarn com.dexterous.**
 
 # Kotlin
 -keep class kotlin.** { *; }
@@ -52,12 +60,7 @@
     java.lang.Object readResolve();
 }
 
-# Remove logging
--assumenosideeffects class android.util.Log {
-    public static *** d(...);
-    public static *** v(...);
-    public static *** i(...);
-}
+# Remove logging (ya está más abajo con más métodos)
 
 # Google Play Core (requerido por Flutter)
 -keep class com.google.android.play.core.** { *; }
@@ -67,8 +70,22 @@
 -keep class io.flutter.embedding.engine.deferredcomponents.** { *; }
 -dontwarn io.flutter.embedding.engine.deferredcomponents.**
 
-# Optimizaciones adicionales
+# Optimizaciones adicionales para reducir tamaño
 -optimizationpasses 5
 -dontusemixedcaseclassnames
 -dontskipnonpubliclibraryclasses
 -verbose
+
+# Eliminar código no usado
+-assumenosideeffects class android.util.Log {
+    public static *** d(...);
+    public static *** v(...);
+    public static *** i(...);
+    public static *** w(...);
+    public static *** e(...);
+}
+
+# Optimizar código
+-optimizations !code/simplification/arithmetic,!code/simplification/cast,!field/*,!class/merging/*
+-allowaccessmodification
+-repackageclasses ''

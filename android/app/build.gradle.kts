@@ -101,4 +101,7 @@ flutter {
 
 dependencies {
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.0.4")
+
+    // Google Play Services Location para FusedLocationProviderClient
+    implementation("com.google.android.gms:play-services-location:21.1.0")
 }

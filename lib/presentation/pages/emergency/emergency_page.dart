@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:url_launcher/url_launcher.dart';
 import 'package:wellness_app/l10n/app_localizations.dart';
 import '../../../config/theme.dart';
 import '../../../models/emergency_contact.dart';
@@ -11,6 +10,91 @@ import '../../../utils/responsive.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/data_provider.dart';
 
+// ╔══════════════════════════════════════════════════════════════════════════════╗
+// ║                    DOCUMENTACIÓN: PANTALLA DE EMERGENCIA (UI)                ║
+// ╠══════════════════════════════════════════════════════════════════════════════╣
+// ║                                                                              ║
+// ║  DESCRIPCIÓN                                                                 ║
+// ║  ───────────                                                                 ║
+// ║  Esta pantalla permite al usuario:                                           ║
+// ║  • Llamar a números de emergencia con UN SOLO TOQUE                          ║
+// ║  • Enviar SMS automático a contactos de emergencia con ubicación GPS         ║
+// ║  • Gestionar contactos de emergencia (agregar, editar, eliminar)             ║
+// ║  • Configurar un número de emergencia personalizado                          ║
+// ║                                                                              ║
+// ║  FLUJO DE USO                                                                ║
+// ║  ────────────                                                                ║
+// ║                                                                              ║
+// ║  1. Usuario entra a la pantalla                                              ║
+// ║     └─ initState() solicita permisos proactivamente                          ║
+// ║        (llamadas, SMS, ubicación)                                            ║
+// ║                                                                              ║
+// ║  2. Usuario presiona botón de emergencia principal                           ║
+// ║     └─ _callEmergencyNumber() ejecuta:                                       ║
+// ║        • Llamada DIRECTA al número (sin abrir app teléfono)                  ║
+// ║        • SMS automático al contacto primario con ubicación                   ║
+// ║                                                                              ║
+// ║  3. Usuario presiona un contacto de emergencia                               ║
+// ║     └─ _callEmergencyContact() ejecuta:                                      ║
+// ║        • Llamada DIRECTA al contacto (sin abrir app teléfono)                ║
+// ║                                                                              ║
+// ║  MÉTODOS PRINCIPALES                                                         ║
+// ║  ───────────────────                                                         ║
+// ║                                                                              ║
+// ║  ┌────────────────────────────┬──────────────────────────────────────────┐  ║
+// ║  │ Método                     │ Descripción                              │  ║
+// ║  ├────────────────────────────┼──────────────────────────────────────────┤  ║
+// ║  │ _requestPermissionsOnInit  │ Solicita permisos al iniciar pantalla    │  ║
+// ║  │ _callEmergencyNumber       │ Llamada + SMS (acción completa)          │  ║
+// ║  │ _callEmergencyContact      │ Solo llamada a un contacto               │  ║
+// ║  │ _loadEmergencyContacts     │ Carga contactos de Firestore             │  ║
+// ║  │ _loadEmergencyNumbers      │ Carga números de API externa             │  ║
+// ║  └────────────────────────────┴──────────────────────────────────────────┘  ║
+// ║                                                                              ║
+// ║  COMUNICACIÓN CON EmergencyService                                          ║
+// ║  ─────────────────────────────────                                          ║
+// ║                                                                              ║
+// ║  EmergencyPage                    EmergencyService                          ║
+// ║  ─────────────                    ────────────────                          ║
+// ║                                                                              ║
+// ║  initState()                                                                ║
+// ║      │                                                                      ║
+// ║      └─► requestAllPermissions()  ──► Solicita permisos al SO               ║
+// ║                                                                              ║
+// ║  _callEmergencyNumber()                                                     ║
+// ║      │                                                                      ║
+// ║      └─► triggerEmergencyAction() ──► Llamada + SMS + GPS                   ║
+// ║              │                                                              ║
+// ║              └─► EmergencyActionResult (estado de cada acción)              ║
+// ║                                                                              ║
+// ║  _callEmergencyContact()                                                    ║
+// ║      │                                                                      ║
+// ║      └─► makeEmergencyCall()      ──► Solo llamada directa                  ║
+// ║                                                                              ║
+// ║  MANEJO DE RESULTADOS                                                       ║
+// ║  ────────────────────                                                       ║
+// ║                                                                              ║
+// ║  El método _callEmergencyNumber() maneja 3 escenarios:                      ║
+// ║                                                                              ║
+// ║  1. result.allSucceeded  → SnackBar verde: "Todo funcionó"                  ║
+// ║  2. result.anySucceeded  → SnackBar naranja: detalles de qué funcionó       ║
+// ║  3. !result.anySucceeded → SnackBar rojo: errores específicos               ║
+// ║                                                                              ║
+// ║  ARCHIVOS RELACIONADOS                                                      ║
+// ║  ─────────────────────                                                      ║
+// ║                                                                              ║
+// ║  • lib/services/emergency_service.dart  → Lógica de negocio                 ║
+// ║  • android/.../MainActivity.kt          → Código nativo Android             ║
+// ║  • ios/Runner/AppDelegate.swift         → Código nativo iOS                 ║
+// ║  • android/app/src/main/AndroidManifest.xml → Permisos declarados           ║
+// ║                                                                              ║
+// ╚══════════════════════════════════════════════════════════════════════════════╝
+
+/// Pantalla de emergencia que permite realizar llamadas directas y enviar SMS.
+///
+/// Al entrar a esta pantalla, se solicitan automáticamente los permisos
+/// necesarios (llamadas, SMS, ubicación) para que estén disponibles cuando
+/// el usuario los necesite en una emergencia real.
 class EmergencyPage extends ConsumerStatefulWidget {
   const EmergencyPage({super.key});
 
@@ -32,6 +116,13 @@ class _EmergencyPageState extends ConsumerState<EmergencyPage> {
     super.initState();
     _loadEmergencyContacts();
     _loadCustomEmergencyNumber();
+    _requestPermissionsOnInit();
+  }
+
+  /// Solicita permisos necesarios al iniciar la pantalla
+  Future<void> _requestPermissionsOnInit() async {
+    // Solicitar permisos de forma proactiva para evitar fallos en emergencias
+    await _emergencyService.requestAllPermissions();
   }
 
   @override
@@ -110,10 +201,31 @@ class _EmergencyPageState extends ConsumerState<EmergencyPage> {
 
 
   Future<void> _callEmergencyContact(EmergencyContact contact) async {
-    final uri = Uri.parse('tel:${contact.phoneNumber}');
-    if (await canLaunchUrl(uri)) {
-      await launchUrl(uri);
-    } else {
+    try {
+      // Usar el servicio nativo para llamar directamente
+      await _emergencyService.makeEmergencyCall(
+        emergencyNumber: contact.phoneNumber,
+      );
+    } on EmergencyException catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Row(
+              children: [
+                const Icon(Icons.error_outline, color: Colors.white),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(e.userFriendlyMessage),
+                ),
+              ],
+            ),
+            backgroundColor: Colors.red.shade600,
+            behavior: SnackBarBehavior.floating,
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          ),
+        );
+      }
+    } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
@@ -140,12 +252,16 @@ class _EmergencyPageState extends ConsumerState<EmergencyPage> {
   Future<void> _callEmergencyNumber(String number) async {
     try {
       final countryCode = _getCountryCode();
-      await _emergencyService.triggerEmergencyAction(
+      final result = await _emergencyService.triggerEmergencyAction(
         emergencyNumber: number,
         countryCode: countryCode,
       );
-      
-      if (mounted) {
+
+      if (!mounted) return;
+
+      // Mostrar feedback según el resultado
+      if (result.allSucceeded) {
+        // Todo funcionó correctamente
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Row(
@@ -163,6 +279,118 @@ class _EmergencyPageState extends ConsumerState<EmergencyPage> {
             behavior: SnackBarBehavior.floating,
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
             duration: const Duration(seconds: 3),
+          ),
+        );
+      } else if (result.anySucceeded) {
+        // Funcionó parcialmente - mostrar detalles
+        final List<String> messages = [];
+        if (result.callSucceeded) {
+          messages.add('✓ Llamada iniciada');
+        } else if (result.callError != null) {
+          messages.add('✗ Llamada: ${result.callError}');
+        }
+        if (result.smsSucceeded) {
+          messages.add('✓ SMS enviado');
+        } else if (result.smsError != null) {
+          messages.add('✗ SMS: ${result.smsError}');
+        }
+
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    const Icon(Icons.warning_amber, color: Colors.white),
+                    const SizedBox(width: 12),
+                    const Expanded(
+                      child: Text(
+                        'Acción parcialmente completada',
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                ...messages.map((msg) => Padding(
+                      padding: const EdgeInsets.only(left: 36),
+                      child: Text(msg, style: const TextStyle(fontSize: 13)),
+                    )),
+              ],
+            ),
+            backgroundColor: Colors.orange.shade700,
+            behavior: SnackBarBehavior.floating,
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+            duration: const Duration(seconds: 5),
+          ),
+        );
+      } else {
+        // Nada funcionó
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    const Icon(Icons.error_outline, color: Colors.white),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(
+                        AppLocalizations.of(context)!.emergencyActionError,
+                        style: const TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                    ),
+                  ],
+                ),
+                if (result.callError != null) ...[
+                  const SizedBox(height: 8),
+                  Padding(
+                    padding: const EdgeInsets.only(left: 36),
+                    child: Text(
+                      'Llamada: ${result.callError}',
+                      style: const TextStyle(fontSize: 13),
+                    ),
+                  ),
+                ],
+                if (result.smsError != null) ...[
+                  const SizedBox(height: 4),
+                  Padding(
+                    padding: const EdgeInsets.only(left: 36),
+                    child: Text(
+                      'SMS: ${result.smsError}',
+                      style: const TextStyle(fontSize: 13),
+                    ),
+                  ),
+                ],
+              ],
+            ),
+            backgroundColor: Colors.red.shade600,
+            behavior: SnackBarBehavior.floating,
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+            duration: const Duration(seconds: 5),
+          ),
+        );
+      }
+    } on EmergencyException catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Row(
+              children: [
+                const Icon(Icons.error_outline, color: Colors.white),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(e.userFriendlyMessage),
+                ),
+              ],
+            ),
+            backgroundColor: Colors.red.shade600,
+            behavior: SnackBarBehavior.floating,
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
           ),
         );
       }
