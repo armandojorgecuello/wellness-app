@@ -1,8 +1,12 @@
 {
   "@@locale": "en",
-  "appName": "Wellness App",
+  "appName": "Wellness",
   "@appName": {
     "description": "The application name"
+  },
+  "appSlogan": "Balance in every step",
+  "@appSlogan": {
+    "description": "The application slogan"
   },
   "appTagline": "Your journey to wellness",
   "@appTagline": {

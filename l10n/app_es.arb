@@ -1,6 +1,7 @@
 {
   "@@locale": "es",
-  "appName": "Wellness App",
+  "appName": "Wellness",
+  "appSlogan": "Equilibrio en cada paso",
   "appTagline": "Tu viaje hacia el bienestar",
   "welcome": "Bienvenido",
   "email": "Email",

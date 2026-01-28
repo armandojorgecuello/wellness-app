@@ -1,0 +1,31 @@
+flutter_launcher_icons:
+  # Imagen del icono de la app
+  image_path: "assets/images/app_icon.png"
+
+  # Android
+  android: true
+  adaptive_icon_background: "#6366F1"
+  adaptive_icon_foreground: "assets/images/app_icon_foreground.png"
+  adaptive_icon_monochrome: "assets/images/app_icon_monochrome.png"
+
+  # iOS
+  ios: true
+  remove_alpha_ios: true
+
+  # Web
+  web:
+    generate: true
+    image_path: "assets/images/app_icon.png"
+    background_color: "#6366F1"
+    theme_color: "#6366F1"
+
+  # Windows
+  windows:
+    generate: true
+    image_path: "assets/images/app_icon.png"
+    icon_size: 256
+
+  # macOS
+  macos:
+    generate: true
+    image_path: "assets/images/app_icon.png"

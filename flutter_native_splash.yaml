@@ -1,0 +1,34 @@
+flutter_native_splash:
+  # Colores de fondo - degradado simulado con color principal
+  color: "#6366F1"
+  color_dark: "#1a1a2e"
+
+  # Imagen del logo en el centro
+  image: assets/images/splash_logo.png
+  image_dark: assets/images/splash_logo.png
+
+  # Branding (slogan) en la parte inferior
+  branding: assets/images/splash_branding.png
+  branding_dark: assets/images/splash_branding.png
+  branding_mode: bottom
+
+  # Configuración Android
+  android: true
+  android_12:
+    color: "#6366F1"
+    color_dark: "#1a1a2e"
+    image: assets/images/splash_logo.png
+    image_dark: assets/images/splash_logo.png
+    icon_background_color: "#6366F1"
+    icon_background_color_dark: "#1a1a2e"
+    branding: assets/images/splash_branding.png
+    branding_dark: assets/images/splash_branding.png
+
+  # Configuración iOS
+  ios: true
+
+  # Configuración Web
+  web: true
+
+  # Pantalla completa
+  fullscreen: true

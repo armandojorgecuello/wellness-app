@@ -101,8 +101,14 @@ abstract class AppLocalizations {
   /// The application name
   ///
   /// In en, this message translates to:
-  /// **'Wellness App'**
+  /// **'Wellness'**
   String get appName;
+
+  /// The application slogan
+  ///
+  /// In en, this message translates to:
+  /// **'Balance in every step'**
+  String get appSlogan;
 
   /// The application tagline
   ///

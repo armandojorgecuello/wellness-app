@@ -1,6 +1,12 @@
 import 'env_config.dart';
 
 class AppConstants {
+  // Branding
+  static const String appName = 'Wellness';
+  static const String appSlogan = 'Equilibrio en cada paso';
+  static const String appLogoPath = 'assets/icons/logo_wellness.svg';
+  static const String appIconPath = 'assets/images/app_icon.png';
+
   // Espaciado
   static const double paddingXXS = 4.0;
   static const double paddingXS = 8.0;

@@ -22,7 +22,7 @@ class WellnessApp extends ConsumerWidget {
 
     return locale.when(
       data: (currentLocale) => MaterialApp(
-        title: 'Wellness App',
+        title: 'Wellness',
         theme: AppTheme.lightTheme,
         darkTheme: AppTheme.darkTheme,
         themeMode: isDarkMode.when(
@@ -70,7 +70,7 @@ class WellnessApp extends ConsumerWidget {
         onGenerateRoute: AppRoutes.generateRoute,
       ),
       loading: () => MaterialApp(
-        title: 'Wellness App',
+        title: 'Wellness',
         theme: AppTheme.lightTheme,
         darkTheme: AppTheme.darkTheme,
         home: const Scaffold(
@@ -78,7 +78,7 @@ class WellnessApp extends ConsumerWidget {
         ),
       ),
       error: (_, __) => MaterialApp(
-        title: 'Wellness App',
+        title: 'Wellness',
         theme: AppTheme.lightTheme,
         darkTheme: AppTheme.darkTheme,
         home: const LoginPage(),
