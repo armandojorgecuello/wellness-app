@@ -136,7 +136,7 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Icon(
+                      const Icon(
                         Icons.error_outline,
                         size: 64,
                         color: AppTheme.textSecondary,
@@ -144,7 +144,7 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
                       const SizedBox(height: 16),
                       Text(
                         l10n.errorLoadingData,
-                        style: TextStyle(color: AppTheme.textSecondary),
+                        style: const TextStyle(color: AppTheme.textSecondary),
                       ),
                       const SizedBox(height: 16),
                       ElevatedButton(
@@ -159,7 +159,7 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(
+                          const Icon(
                             Icons.notifications_none,
                             size: 64,
                             color: AppTheme.textSecondary,
@@ -167,7 +167,7 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
                           const SizedBox(height: 16),
                           Text(
                             AppLocalizations.of(context)!.noNotifications,
-                            style: TextStyle(
+                            style: const TextStyle(
                               color: AppTheme.textSecondary,
                               fontSize: 16,
                             ),
@@ -197,7 +197,7 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
                                   ),
                                   child: Text(
                                     AppLocalizations.of(context)!.today,
-                                    style: TextStyle(
+                                    style: const TextStyle(
                                       fontSize: 14,
                                       fontWeight: FontWeight.w600,
                                       color: AppTheme.primaryColor,
@@ -251,13 +251,13 @@ class _NotificationCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: isToday
               ? (isDark
-                  ? AppTheme.primaryColor.withOpacity(0.2)
-                  : AppTheme.primaryColor.withOpacity(0.1))
+                  ? AppTheme.primaryColor.withAlpha((0.2 * 255).round())
+                  : AppTheme.primaryColor.withAlpha((0.1 * 255).round()))
               : (isDark ? AppTheme.darkSurfaceColor : AppTheme.surfaceColor),
           borderRadius: BorderRadius.circular(12),
           border: isToday
               ? Border.all(
-                  color: AppTheme.primaryColor.withOpacity(0.3),
+                  color: AppTheme.primaryColor.withAlpha((0.3 * 255).round()),
                   width: 1,
                 )
               : null,
@@ -302,7 +302,7 @@ class _NotificationCard extends StatelessWidget {
                     const SizedBox(height: 4),
                     Text(
                       notification.body!,
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontSize: 14,
                         color: AppTheme.textSecondary,
                       ),
@@ -311,7 +311,7 @@ class _NotificationCard extends StatelessWidget {
                   const SizedBox(height: 8),
                   Row(
                     children: [
-                      Icon(
+                      const Icon(
                         Icons.access_time,
                         size: 12,
                         color: AppTheme.textSecondary,
@@ -319,7 +319,7 @@ class _NotificationCard extends StatelessWidget {
                       const SizedBox(width: 4),
                       Text(
                         _formatTime(notification.createdAt),
-                        style: TextStyle(
+                        style: const TextStyle(
                           fontSize: 12,
                           color: AppTheme.textSecondary,
                         ),
@@ -336,12 +336,12 @@ class _NotificationCard extends StatelessWidget {
                   vertical: 4,
                 ),
                 decoration: BoxDecoration(
-                  color: AppTheme.primaryColor.withOpacity(0.2),
+                  color: AppTheme.primaryColor.withAlpha((0.2 * 255).round()),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Text(
                   l10n.today,
-                  style: TextStyle(
+                  style: const TextStyle(
                     fontSize: 10,
                     fontWeight: FontWeight.w600,
                     color: AppTheme.primaryColor,

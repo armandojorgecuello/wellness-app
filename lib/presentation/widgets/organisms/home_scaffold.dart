@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wellness_app/l10n/app_localizations.dart';
 import '../../providers/auth_provider.dart';
+import '../atoms/offline_indicator.dart';
 import '../organisms/bottom_navigation.dart';
 import '../organisms/dashboard_content.dart';
 import '../molecules/check_in_floating_button.dart';
@@ -33,18 +34,25 @@ class _HomeScaffoldState extends ConsumerState<HomeScaffold> {
         }
         
         return Scaffold(
-          body: IndexedStack(
-            index: _selectedIndex,
+          body: Column(
             children: [
-              DashboardContent(
-                userId: state.user!.uid,
-                onViewAllInsights: () => setState(() => _selectedIndex = 2),
-                onViewGoals: () => setState(() => _selectedIndex = 1),
+              const OfflineIndicator(),
+              Expanded(
+                child: IndexedStack(
+                  index: _selectedIndex,
+                  children: [
+                    DashboardContent(
+                      userId: state.user!.uid,
+                      onViewAllInsights: () => setState(() => _selectedIndex = 2),
+                      onViewGoals: () => setState(() => _selectedIndex = 1),
+                    ),
+                    const GoalsPage(),
+                    const InsightsPage(),
+                    const CommunityPage(),
+                    const ProfilePage(),
+                  ],
+                ),
               ),
-              const GoalsPage(),
-              const InsightsPage(),
-              const CommunityPage(),
-              const ProfilePage(),
             ],
           ),
           bottomNavigationBar: AppBottomNavigation(

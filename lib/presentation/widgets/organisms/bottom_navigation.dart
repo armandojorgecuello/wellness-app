@@ -110,9 +110,9 @@ class AppBottomNavigation extends StatelessWidget {
             top: -2,
             child: Container(
               height: 3,
-              decoration: BoxDecoration(
+              decoration: const BoxDecoration(
                 color: AppTheme.primaryColor,
-                borderRadius: const BorderRadius.only(
+                borderRadius: BorderRadius.only(
                   bottomLeft: Radius.circular(2),
                   bottomRight: Radius.circular(2),
                 ),

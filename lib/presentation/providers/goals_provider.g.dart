@@ -19,8 +19,6 @@ final badgesProvider = AutoDisposeFutureProvider<List<BadgeEntity>>.internal(
   allTransitiveDependencies: null,
 );
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
 typedef BadgesRef = AutoDisposeFutureProviderRef<List<BadgeEntity>>;
 String _$goalsNotifierHash() => r'866857664260999f830555633b0ca6ebb5729507';
 
@@ -55,4 +53,4 @@ final habitsNotifierProvider = AutoDisposeAsyncNotifierProvider<HabitsNotifier,
 
 typedef _$HabitsNotifier = AutoDisposeAsyncNotifier<List<HabitEntity>>;
 // ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member

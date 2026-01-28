@@ -90,14 +90,14 @@ class _InsightsBodyState extends ConsumerState<InsightsBody>
         ),
         dividerColor: Colors.transparent,
         padding: const EdgeInsets.all(4),
-        tabs: [
+        tabs: const [
           Tab(
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Icon(Icons.lightbulb_outline, size: 18),
-                const SizedBox(width: 6),
+                Icon(Icons.lightbulb_outline, size: 18),
+                SizedBox(width: 6),
                 Flexible(
                   child: Text(
                     'Insights',
@@ -113,8 +113,8 @@ class _InsightsBodyState extends ConsumerState<InsightsBody>
               mainAxisAlignment: MainAxisAlignment.center,
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Icon(Icons.insights, size: 18),
-                const SizedBox(width: 6),
+                Icon(Icons.insights, size: 18),
+                SizedBox(width: 6),
                 Flexible(
                   child: Text(
                     'Correlaciones',
@@ -130,8 +130,8 @@ class _InsightsBodyState extends ConsumerState<InsightsBody>
               mainAxisAlignment: MainAxisAlignment.center,
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Icon(Icons.compare_arrows, size: 18),
-                const SizedBox(width: 6),
+                Icon(Icons.compare_arrows, size: 18),
+                SizedBox(width: 6),
                 Flexible(
                   child: Text(
                     'Explorar',

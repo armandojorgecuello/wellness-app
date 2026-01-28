@@ -22,8 +22,6 @@ final communityRepositoryProvider =
   allTransitiveDependencies: null,
 );
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
 typedef CommunityRepositoryRef = AutoDisposeProviderRef<CommunityRepository>;
 String _$communityPostsHash() => r'6cd070f16709468cd3d6e1d268e81a9afeb01d01';
 
@@ -40,8 +38,6 @@ final communityPostsProvider =
   allTransitiveDependencies: null,
 );
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
 typedef CommunityPostsRef = AutoDisposeStreamProviderRef<List<CommunityPost>>;
 String _$publicGroupsHash() => r'a13b2f787a9f5d3bd1ff634ec6fbfb3820c716e4';
 
@@ -57,8 +53,6 @@ final publicGroupsProvider =
   allTransitiveDependencies: null,
 );
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
 typedef PublicGroupsRef = AutoDisposeStreamProviderRef<List<SupportGroup>>;
 String _$userGroupsHash() => r'c1ab5a2f1fb1065d3487799be9d4ef6a37644adf';
 
@@ -196,8 +190,6 @@ class UserGroupsProvider extends AutoDisposeFutureProvider<List<SupportGroup>> {
   }
 }
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
 mixin UserGroupsRef on AutoDisposeFutureProviderRef<List<SupportGroup>> {
   /// The parameter `userId` of this provider.
   String get userId;
@@ -328,8 +320,6 @@ class GroupMessagesProvider
   }
 }
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
 mixin GroupMessagesRef on AutoDisposeStreamProviderRef<List<GroupMessage>> {
   /// The parameter `groupId` of this provider.
   String get groupId;
@@ -359,8 +349,6 @@ final activeChallengesProvider =
   allTransitiveDependencies: null,
 );
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
 typedef ActiveChallengesRef
     = AutoDisposeStreamProviderRef<List<WeeklyChallenge>>;
 String _$challengeLeaderboardHash() =>
@@ -484,8 +472,6 @@ class ChallengeLeaderboardProvider
   }
 }
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
 mixin ChallengeLeaderboardRef
     on AutoDisposeStreamProviderRef<List<ChallengeParticipant>> {
   /// The parameter `challengeId` of this provider.
@@ -634,8 +620,6 @@ class UserChallengeParticipationProvider
   }
 }
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
 mixin UserChallengeParticipationRef
     on AutoDisposeFutureProviderRef<ChallengeParticipant?> {
   /// The parameter `challengeId` of this provider.
@@ -772,8 +756,6 @@ class GroupPostsProvider extends AutoDisposeStreamProvider<List<GroupPost>> {
   }
 }
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
 mixin GroupPostsRef on AutoDisposeStreamProviderRef<List<GroupPost>> {
   /// The parameter `groupId` of this provider.
   String get groupId;
@@ -867,4 +849,4 @@ final groupPostActionsProvider =
 
 typedef _$GroupPostActions = AutoDisposeAsyncNotifier<void>;
 // ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member

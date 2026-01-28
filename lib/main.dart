@@ -4,7 +4,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'app.dart';
 import 'config/env_config.dart';
+import 'data/local/services/local_database_service.dart';
+import 'data/local/services/sync_service.dart';
 import 'firebase_options.dart';
+import 'services/firestore_service.dart';
 import 'services/notification_service.dart';
 import 'services/smart_reminders_service.dart';
 
@@ -24,6 +27,25 @@ Future<void> main() async {
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
+
+  // Inicializar base de datos local (Isar) para modo offline
+  try {
+    await LocalDatabaseService.instance.initialize();
+    debugPrint('Base de datos local inicializada');
+  } catch (e) {
+    debugPrint('Error al inicializar base de datos local: $e');
+  }
+
+  // Inicializar servicio de sincronización
+  try {
+    await SyncService.initialize(
+      localDb: LocalDatabaseService.instance,
+      firestoreService: FirestoreService(),
+    );
+    debugPrint('Servicio de sincronización inicializado');
+  } catch (e) {
+    debugPrint('Error al inicializar servicio de sincronización: $e');
+  }
 
   // Inicializar servicio de notificaciones
   try {

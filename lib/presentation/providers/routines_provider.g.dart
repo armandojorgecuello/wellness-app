@@ -22,8 +22,6 @@ final cloudFunctionsServiceProvider =
   allTransitiveDependencies: null,
 );
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
 typedef CloudFunctionsServiceRef
     = AutoDisposeProviderRef<CloudFunctionsService>;
 String _$routinesServiceHash() => r'f8f9a52cb23c092b1e5942ece524d5612bcb9f3e';
@@ -40,8 +38,6 @@ final routinesServiceProvider = AutoDisposeProvider<RoutinesService>.internal(
   allTransitiveDependencies: null,
 );
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
 typedef RoutinesServiceRef = AutoDisposeProviderRef<RoutinesService>;
 String _$favoriteRoutineIdsHash() =>
     r'a84202a431a73f3f7b623fd099b68a4f21483153';
@@ -59,8 +55,6 @@ final favoriteRoutineIdsProvider =
   allTransitiveDependencies: null,
 );
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
 typedef FavoriteRoutineIdsRef = AutoDisposeFutureProviderRef<List<String>>;
 String _$routinesNotifierHash() => r'12676e87836e2009709c7152006529a36c5125d3';
 
@@ -97,4 +91,4 @@ final routineCompletionsNotifierProvider = AutoDisposeStreamNotifierProvider<
 typedef _$RoutineCompletionsNotifier
     = AutoDisposeStreamNotifier<List<RoutineCompletion>>;
 // ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member

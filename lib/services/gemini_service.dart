@@ -69,7 +69,7 @@ class GeminiService {
   Future<Map<String, dynamic>> generateActionPlan(
       Map<String, dynamic> userData) async {
     try {
-      final message = 'Necesito un plan de acción inmediato para manejar esta situación de crisis o emergencia.';
+      const message = 'Necesito un plan de acción inmediato para manejar esta situación de crisis o emergencia.';
       final response = await _cloudFunctions.chat(message, userData, []);
       return {'action_plan': response};
     } catch (e, stackTrace) {

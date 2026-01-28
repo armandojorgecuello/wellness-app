@@ -145,8 +145,6 @@ class EmotionEntriesProvider
   }
 }
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
 mixin EmotionEntriesRef
     on AutoDisposeStreamProviderRef<List<EmotionEntryEntity>> {
   /// The parameter `userId` of this provider.
@@ -278,8 +276,6 @@ class HealthEntriesProvider
   }
 }
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
 mixin HealthEntriesRef
     on AutoDisposeStreamProviderRef<List<HealthEntryEntity>> {
   /// The parameter `userId` of this provider.
@@ -413,8 +409,6 @@ class FinanceEntriesProvider
   }
 }
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
 mixin FinanceEntriesRef
     on AutoDisposeStreamProviderRef<List<FinanceEntryEntity>> {
   /// The parameter `userId` of this provider.
@@ -546,8 +540,6 @@ class StressEntriesProvider
   }
 }
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
 mixin StressEntriesRef
     on AutoDisposeStreamProviderRef<List<StressEntryEntity>> {
   /// The parameter `userId` of this provider.
@@ -677,8 +669,6 @@ class InsightsProvider extends AutoDisposeStreamProvider<List<InsightEntity>> {
   }
 }
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
 mixin InsightsRef on AutoDisposeStreamProviderRef<List<InsightEntity>> {
   /// The parameter `userId` of this provider.
   String get userId;
@@ -709,4 +699,4 @@ final dataNotifierProvider =
 
 typedef _$DataNotifier = AutoDisposeNotifier<DataState>;
 // ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member

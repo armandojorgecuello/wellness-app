@@ -81,6 +81,11 @@ dependencies:
   # lottie: ^3.1.2  # REMOVIDO: No se usa, ahorra ~2-3 MB
   confetti: ^0.7.0  # Se usa en check_in_scaffold
 
+  # Offline & Local Database
+  isar: ^3.1.0+1
+  isar_flutter_libs: ^3.1.0+1
+  connectivity_plus: ^6.1.0
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -98,6 +103,9 @@ dev_dependencies:
   # App Icon & Splash Screen
   flutter_launcher_icons: ^0.14.2
   flutter_native_splash: ^2.4.3
+
+  # Isar Generator
+  isar_generator: ^3.1.0+1
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec

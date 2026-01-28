@@ -9,6 +9,7 @@ import '../../../services/emergency_service.dart';
 import '../../../utils/responsive.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/data_provider.dart';
+// Widgets extraídos disponibles en: widgets/emergency_widgets.dart
 
 // ╔══════════════════════════════════════════════════════════════════════════════╗
 // ║                    DOCUMENTACIÓN: PANTALLA DE EMERGENCIA (UI)                ║
@@ -301,11 +302,11 @@ class _EmergencyPageState extends ConsumerState<EmergencyPage> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
+                const Row(
                   children: [
-                    const Icon(Icons.warning_amber, color: Colors.white),
-                    const SizedBox(width: 12),
-                    const Expanded(
+                    Icon(Icons.warning_amber, color: Colors.white),
+                    SizedBox(width: 12),
+                    Expanded(
                       child: Text(
                         'Acción parcialmente completada',
                         style: TextStyle(fontWeight: FontWeight.bold),

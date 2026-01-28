@@ -47,31 +47,31 @@ class ShimmerCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      margin: const EdgeInsets.only(bottom: 16),
+    return const Card(
+      margin: EdgeInsets.only(bottom: 16),
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
               children: [
-                const ShimmerSkeleton(width: 48, height: 48, borderRadius: BorderRadius.all(Radius.circular(12))),
-                const SizedBox(width: 12),
+                ShimmerSkeleton(width: 48, height: 48, borderRadius: BorderRadius.all(Radius.circular(12))),
+                SizedBox(width: 12),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const ShimmerSkeleton(width: double.infinity, height: 16, margin: EdgeInsets.only(bottom: 8)),
-                      const ShimmerSkeleton(width: 120, height: 12),
+                      ShimmerSkeleton(width: double.infinity, height: 16, margin: EdgeInsets.only(bottom: 8)),
+                      ShimmerSkeleton(width: 120, height: 12),
                     ],
                   ),
                 ),
               ],
             ),
-            const SizedBox(height: 16),
-            const ShimmerSkeleton(width: double.infinity, height: 12, margin: EdgeInsets.only(bottom: 8)),
-            const ShimmerSkeleton(width: 200, height: 12),
+            SizedBox(height: 16),
+            ShimmerSkeleton(width: double.infinity, height: 12, margin: EdgeInsets.only(bottom: 8)),
+            ShimmerSkeleton(width: 200, height: 12),
           ],
         ),
       ),

@@ -35,7 +35,7 @@ class NotificationsCacheService {
           .toList();
 
       // Filtrar notificaciones de más de 7 días
-      final cutoffDate = DateTime.now().subtract(Duration(days: _cacheDays));
+      final cutoffDate = DateTime.now().subtract(const Duration(days: _cacheDays));
       final validNotifications = notifications
           .where((n) => n.createdAt.isAfter(cutoffDate))
           .toList();

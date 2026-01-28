@@ -151,7 +151,7 @@ class _CorrelationExplorerState extends ConsumerState<CorrelationExplorer> {
         ),
         const SizedBox(height: 6),
         DropdownButtonFormField<String>(
-          value: selectedValue,
+          initialValue: selectedValue,
           isExpanded: true,
           decoration: InputDecoration(
             contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),

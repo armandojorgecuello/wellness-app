@@ -95,7 +95,7 @@ class _CreateChallengeDialogState extends ConsumerState<CreateChallengeDialog> {
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                   decoration: BoxDecoration(
-                    color: Theme.of(context).colorScheme.surfaceVariant.withValues(alpha: 0.3),
+                    color: Theme.of(context).colorScheme.surfaceContainerHighest.withAlpha((0.3 * 255).round()),
                     border: Border(
                       bottom: BorderSide(
                         color: Theme.of(context).dividerColor,
@@ -163,7 +163,7 @@ class _CreateChallengeDialogState extends ConsumerState<CreateChallengeDialog> {
                                 width: isSelected ? 2 : 1,
                               ),
                               avatar: isSelected
-                                  ? Icon(
+                                  ? const Icon(
                                       Icons.check_circle,
                                       size: 18,
                                       color: AppTheme.primaryColor,

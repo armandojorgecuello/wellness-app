@@ -450,7 +450,7 @@ class _CheckInScaffoldState extends ConsumerState<CheckInScaffold> {
               value: progress / 100,
               strokeWidth: 4,
               backgroundColor: AppTheme.textSecondary.withValues(alpha: 0.2),
-              valueColor: AlwaysStoppedAnimation<Color>(AppTheme.primaryColor),
+              valueColor: const AlwaysStoppedAnimation<Color>(AppTheme.primaryColor),
             ),
           ),
           Text(

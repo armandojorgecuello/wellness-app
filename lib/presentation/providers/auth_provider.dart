@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import '../../data/local/services/local_database_service.dart';
 import '../../domain/entities/user_entity.dart';
 import 'repositories_provider.dart';
 
@@ -77,6 +78,14 @@ class AuthNotifier extends _$AuthNotifier {
   Future<void> signOut() async {
     final repository = ref.read(authRepositoryProvider);
     await repository.signOut();
+
+    // Limpiar datos locales al cerrar sesión
+    try {
+      await LocalDatabaseService.instance.clearAllData();
+    } catch (_) {
+      // Ignorar errores de limpieza
+    }
+
     state = const AsyncValue.data(AuthState(
       user: null,
       userEntity: null,

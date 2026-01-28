@@ -20,8 +20,6 @@ final authRepositoryProvider = AutoDisposeProvider<AuthRepository>.internal(
   allTransitiveDependencies: null,
 );
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
 typedef AuthRepositoryRef = AutoDisposeProviderRef<AuthRepository>;
 String _$dataRepositoryHash() => r'1d28d364bfa267b70c3465bbb040fe5b3e8a80f3';
 
@@ -37,8 +35,6 @@ final dataRepositoryProvider = AutoDisposeProvider<DataRepository>.internal(
   allTransitiveDependencies: null,
 );
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
 typedef DataRepositoryRef = AutoDisposeProviderRef<DataRepository>;
 String _$aiRepositoryHash() => r'c2d2023fdfff2c99e9f5cba64aee9f65fa2be223';
 
@@ -53,8 +49,6 @@ final aiRepositoryProvider = AutoDisposeProvider<AiRepository>.internal(
   allTransitiveDependencies: null,
 );
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
 typedef AiRepositoryRef = AutoDisposeProviderRef<AiRepository>;
 String _$goalsRepositoryHash() => r'982747aa7de613eb1432bd1a250edf779ae3cce7';
 
@@ -70,8 +64,6 @@ final goalsRepositoryProvider = AutoDisposeProvider<GoalsRepository>.internal(
   allTransitiveDependencies: null,
 );
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
 typedef GoalsRepositoryRef = AutoDisposeProviderRef<GoalsRepository>;
 String _$goalsServiceHash() => r'8027c51f4fa572d697f6f4bbe620fa4d4bb0107c';
 
@@ -86,8 +78,6 @@ final goalsServiceProvider = AutoDisposeProvider<GoalsService>.internal(
   allTransitiveDependencies: null,
 );
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
 typedef GoalsServiceRef = AutoDisposeProviderRef<GoalsService>;
 // ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member

@@ -49,6 +49,7 @@ class FirestoreService {
     String collectionName,
     T Function(DocumentSnapshot) fromFirestore, {
     int days = 30,
+    int limit = 100,
   }) {
     final startDate = DateTime.now().subtract(Duration(days: days));
     return _firestore
@@ -57,6 +58,7 @@ class FirestoreService {
         .collection(collectionName)
         .where('date', isGreaterThan: Timestamp.fromDate(startDate))
         .orderBy('date', descending: true)
+        .limit(limit)
         .snapshots()
         .map((snapshot) => snapshot.docs
             .map((doc) => fromFirestore(doc))
@@ -74,7 +76,7 @@ class FirestoreService {
   }
   
   Stream<List<EmotionEntry>> getEmotionEntriesStream(
-    String userId, 
+    String userId,
     {int days = 30}
   ) {
     return _getEntriesStream<EmotionEntry>(
@@ -84,7 +86,31 @@ class FirestoreService {
       days: days,
     );
   }
-  
+
+  /// Obtiene entradas de emociones una sola vez (para sincronización).
+  Future<List<EmotionEntry>> getEmotionEntriesOnce(
+    String userId, {
+    int days = 30,
+  }) async {
+    try {
+      final startDate = DateTime.now().subtract(Duration(days: days));
+      final snapshot = await _firestore
+          .collection('users')
+          .doc(userId)
+          .collection('emotions')
+          .where('date', isGreaterThan: Timestamp.fromDate(startDate))
+          .orderBy('date', descending: true)
+          .limit(100)
+          .get();
+      return snapshot.docs
+          .map((doc) => EmotionEntry.fromFirestore(doc))
+          .toList();
+    } catch (e, stackTrace) {
+      ErrorHandler.logError('FirestoreService.getEmotionEntriesOnce', e, stackTrace);
+      return [];
+    }
+  }
+
   // HEALTH ENTRIES
   Future<void> saveHealthEntry(String userId, HealthEntry entry) async {
     await _saveEntry<HealthEntry>(
@@ -106,7 +132,31 @@ class FirestoreService {
       days: days,
     );
   }
-  
+
+  /// Obtiene entradas de salud una sola vez (para sincronización).
+  Future<List<HealthEntry>> getHealthEntriesOnce(
+    String userId, {
+    int days = 30,
+  }) async {
+    try {
+      final startDate = DateTime.now().subtract(Duration(days: days));
+      final snapshot = await _firestore
+          .collection('users')
+          .doc(userId)
+          .collection('health')
+          .where('date', isGreaterThan: Timestamp.fromDate(startDate))
+          .orderBy('date', descending: true)
+          .limit(100)
+          .get();
+      return snapshot.docs
+          .map((doc) => HealthEntry.fromFirestore(doc))
+          .toList();
+    } catch (e, stackTrace) {
+      ErrorHandler.logError('FirestoreService.getHealthEntriesOnce', e, stackTrace);
+      return [];
+    }
+  }
+
   // FINANCE ENTRIES
   Future<void> saveFinanceEntry(String userId, FinanceEntry entry) async {
     await _saveEntry<FinanceEntry>(
@@ -128,7 +178,31 @@ class FirestoreService {
       days: days,
     );
   }
-  
+
+  /// Obtiene entradas de finanzas una sola vez (para sincronización).
+  Future<List<FinanceEntry>> getFinanceEntriesOnce(
+    String userId, {
+    int days = 30,
+  }) async {
+    try {
+      final startDate = DateTime.now().subtract(Duration(days: days));
+      final snapshot = await _firestore
+          .collection('users')
+          .doc(userId)
+          .collection('finances')
+          .where('date', isGreaterThan: Timestamp.fromDate(startDate))
+          .orderBy('date', descending: true)
+          .limit(100)
+          .get();
+      return snapshot.docs
+          .map((doc) => FinanceEntry.fromFirestore(doc))
+          .toList();
+    } catch (e, stackTrace) {
+      ErrorHandler.logError('FirestoreService.getFinanceEntriesOnce', e, stackTrace);
+      return [];
+    }
+  }
+
   // STRESS ENTRIES
   Future<void> saveStressEntry(String userId, StressEntry entry) async {
     await _saveEntry<StressEntry>(
@@ -150,7 +224,31 @@ class FirestoreService {
       days: days,
     );
   }
-  
+
+  /// Obtiene entradas de estrés una sola vez (para sincronización).
+  Future<List<StressEntry>> getStressEntriesOnce(
+    String userId, {
+    int days = 30,
+  }) async {
+    try {
+      final startDate = DateTime.now().subtract(Duration(days: days));
+      final snapshot = await _firestore
+          .collection('users')
+          .doc(userId)
+          .collection('stress')
+          .where('date', isGreaterThan: Timestamp.fromDate(startDate))
+          .orderBy('date', descending: true)
+          .limit(100)
+          .get();
+      return snapshot.docs
+          .map((doc) => StressEntry.fromFirestore(doc))
+          .toList();
+    } catch (e, stackTrace) {
+      ErrorHandler.logError('FirestoreService.getStressEntriesOnce', e, stackTrace);
+      return [];
+    }
+  }
+
   // INSIGHTS
   Future<void> saveInsight(String userId, Map<String, dynamic> insightData) async {
     try {
@@ -777,6 +875,7 @@ class FirestoreService {
   Stream<List<RoutineCompletion>> getRoutineCompletionsStream(
     String userId, {
     int days = 30,
+    int limit = 50,
   }) {
     final startDate = DateTime.now().subtract(Duration(days: days));
     return _firestore
@@ -785,6 +884,7 @@ class FirestoreService {
         .collection('routine_completions')
         .where('completed_at', isGreaterThan: Timestamp.fromDate(startDate))
         .orderBy('completed_at', descending: true)
+        .limit(limit)
         .snapshots()
         .map((snapshot) => snapshot.docs
             .map((doc) => RoutineCompletion.fromFirestore(doc))
@@ -1115,12 +1215,13 @@ class FirestoreService {
     }
   }
 
-  Stream<List<WeeklyChallenge>> getActiveChallengesStream() {
+  Stream<List<WeeklyChallenge>> getActiveChallengesStream({int limit = 20}) {
     return _firestore
         .collection('weekly_challenges')
         .where('is_active', isEqualTo: true)
         .where('end_date', isGreaterThan: Timestamp.fromDate(DateTime.now()))
         .orderBy('end_date', descending: false)
+        .limit(limit)
         .snapshots()
         .map((snapshot) => snapshot.docs
             .map((doc) => WeeklyChallenge.fromFirestore(doc))
@@ -1292,22 +1393,19 @@ class FirestoreService {
   // ============== NOTIFICATIONS ==============
 
   /// Obtener notificaciones del usuario (últimos 7 días)
-  Stream<List<Notification>> getNotificationsStream(String userId) {
+  Stream<List<Notification>> getNotificationsStream(String userId, {int limit = 50}) {
     final cutoffDate = DateTime.now().subtract(const Duration(days: 7));
     return _firestore
         .collection('users')
         .doc(userId)
         .collection('notifications')
+        .where('created_at', isGreaterThan: Timestamp.fromDate(cutoffDate))
+        .orderBy('created_at', descending: true)
+        .limit(limit)
         .snapshots()
-        .map((snapshot) {
-          final notifications = snapshot.docs
-              .map((doc) => Notification.fromFirestore(doc))
-              .where((notification) => notification.createdAt.isAfter(cutoffDate))
-              .toList();
-          // Ordenar por fecha descendente
-          notifications.sort((a, b) => b.createdAt.compareTo(a.createdAt));
-          return notifications;
-        });
+        .map((snapshot) => snapshot.docs
+            .map((doc) => Notification.fromFirestore(doc))
+            .toList());
   }
 
   /// Obtener notificaciones del usuario (últimos 7 días) - una sola vez

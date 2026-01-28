@@ -152,10 +152,10 @@ class _CheckInFloatingButtonState extends ConsumerState<CheckInFloatingButton>
         children: [
           const Icon(Icons.info_outline, color: Colors.white, size: 20),
           const SizedBox(width: 8),
-          Flexible(
+          const Flexible(
             child: Text(
               'Toca aquí para registrar tu estado diario',
-              style: const TextStyle(
+              style: TextStyle(
                 color: Colors.white,
                 fontSize: 14,
                 fontWeight: FontWeight.w500,

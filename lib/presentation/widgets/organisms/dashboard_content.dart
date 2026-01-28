@@ -75,9 +75,9 @@ class _DashboardContentState extends ConsumerState<DashboardContent> {
                 context,
                 title: AppLocalizations.of(context)!.dailyRecommendation,
                 icon: Icons.lightbulb,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: const RecommendationCard(),
+                child: const Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 16),
+                  child: RecommendationCard(),
                 ),
               ),
               SizedBox(height: spacing * 1.5),
