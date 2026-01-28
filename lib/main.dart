@@ -8,6 +8,7 @@ import 'data/local/services/local_database_service.dart';
 import 'data/local/services/sync_service.dart';
 import 'firebase_options.dart';
 import 'services/firestore_service.dart';
+import 'services/home_widget_service.dart';
 import 'services/notification_service.dart';
 import 'services/smart_reminders_service.dart';
 
@@ -52,6 +53,14 @@ Future<void> main() async {
     await NotificationService().initialize();
   } catch (e) {
     debugPrint('Error al inicializar notificaciones: $e');
+  }
+
+  // Inicializar servicio de widgets de pantalla de inicio
+  try {
+    await HomeWidgetService.initialize();
+    debugPrint('Servicio de widgets inicializado');
+  } catch (e) {
+    debugPrint('Error al inicializar widgets: $e');
   }
 
   // Inicializar servicio de recordatorios inteligentes

@@ -63,6 +63,39 @@ import CoreLocation
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
 
+  // MARK: - Deep Link Handling
+  
+  override func application(
+    _ app: UIApplication,
+    open url: URL,
+    options: [UIApplication.OpenURLOptionsKey: Any] = [:]
+  ) -> Bool {
+    // Manejar deep links del widget de emergencia
+    if url.scheme == "wellnessapp" && url.host == "emergency" {
+      // Extraer el número de teléfono del query parameter
+      if let components = URLComponents(url: url, resolvingAgainstBaseURL: false),
+         let queryItems = components.queryItems,
+         let phoneNumber = queryItems.first(where: { $0.name == "call" })?.value {
+        // Realizar la llamada de emergencia
+        let controller = window?.rootViewController as! FlutterViewController
+        let emergencyChannel = FlutterMethodChannel(
+          name: "com.wellnessapp.mobile/emergency",
+          binaryMessenger: controller.binaryMessenger
+        )
+        
+        emergencyChannel.invokeMethod("makePhoneCall", arguments: ["phoneNumber": phoneNumber]) { result in
+          if let error = result as? FlutterError {
+            print("Error al realizar llamada desde widget: \(error.message ?? "Unknown error")")
+          }
+        }
+        
+        return true
+      }
+    }
+    
+    return super.application(app, open: url, options: options)
+  }
+
   /// Verifica el estado de todos los permisos
   private func checkPermissions(result: @escaping FlutterResult) {
     var permissions: [String: Bool] = [:]

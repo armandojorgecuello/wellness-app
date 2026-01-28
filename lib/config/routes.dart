@@ -18,6 +18,7 @@ import '../presentation/pages/community/group_detail_page.dart';
 import '../presentation/pages/community/challenge_detail_page.dart';
 import '../presentation/pages/emergency/emergency_page.dart';
 import '../presentation/pages/notifications/notifications_page.dart';
+import '../presentation/pages/lock_screen/lock_screen_page.dart';
 import '../models/routine.dart';
 import '../models/support_group.dart';
 import '../models/weekly_challenge.dart';
@@ -40,6 +41,7 @@ class AppRoutes {
   static const String challengeDetail = '/challenge-detail';
   static const String emergency = '/emergency';
   static const String notifications = '/notifications';
+  static const String lockScreen = '/lock-screen';
 
   static Route<dynamic> generateRoute(RouteSettings routeSettings) {
     switch (routeSettings.name) {
@@ -125,6 +127,8 @@ class AppRoutes {
         return MaterialPageRoute(builder: (_) => const EmergencyPage());
       case notifications:
         return MaterialPageRoute(builder: (_) => const NotificationsPage());
+      case lockScreen:
+        return MaterialPageRoute(builder: (_) => const LockScreenPage());
       default:
         return MaterialPageRoute(
           builder: (context) => Scaffold(

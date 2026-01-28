@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/transparent"
+    android:orientation="vertical"
+    android:padding="8dp"
+    android:gravity="center">
+
+    <!-- Botón de emergencia circular -->
+    <Button
+        android:id="@+id/emergency_button"
+        android:layout_width="120dp"
+        android:layout_height="120dp"
+        android:background="@drawable/emergency_button_background"
+        android:text="🚨"
+        android:textSize="48sp"
+        android:textColor="@android:color/white"
+        android:contentDescription="Botón de emergencia"
+        android:stateListAnimator="@null"
+        style="@style/Widget.AppCompat.Button.Borderless" />
+
+    <!-- Número de emergencia -->
+    <TextView
+        android:id="@+id/emergency_number"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="123"
+        android:textSize="18sp"
+        android:textColor="@android:color/white"
+        android:textStyle="bold"
+        android:gravity="center" />
+
+    <!-- Texto descriptivo -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="Emergencia"
+        android:textSize="12sp"
+        android:textColor="@android:color/white"
+        android:alpha="0.8"
+        android:gravity="center" />
+
+</LinearLayout>

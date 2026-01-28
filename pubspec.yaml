@@ -86,6 +86,9 @@ dependencies:
   isar_flutter_libs: ^3.1.0+1
   connectivity_plus: ^6.1.0
 
+  # Home Screen Widgets
+  home_widget: ^0.6.0
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
